@@ -1,7 +1,6 @@
 package types
 
 type CsvLine struct {
-	Nivel         string
 	Conta         string
 	Descricao     string
 	SaldoAnterior string

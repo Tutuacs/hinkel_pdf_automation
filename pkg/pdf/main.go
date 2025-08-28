@@ -22,10 +22,6 @@ func GenerateInvoice(data []types.CsvLine, file_name string) (core.Document, err
 		return nil, err
 	}
 
-	// if err := m.RegisterFooter(PageFooter()); err != nil {
-	// 	return nil, err
-	// }
-
 	for idx, line := range data {
 		if idx < len(data)-1 && len(data[idx+1].Conta) > 4 {
 			addCsvLineRow(m, line)
@@ -38,10 +34,10 @@ func GenerateInvoice(data []types.CsvLine, file_name string) (core.Document, err
 
 func addCsvLineRow(m core.Maroto, line types.CsvLine) {
 	cols := []core.Col{
-		text.NewCol(4, line.Conta+" - "+line.Descricao, cellDescription()),
-		text.NewCol(2, line.SaldoAnterior, cellText()),
-		text.NewCol(1, line.ValDebito, cellText()),
-		text.NewCol(1, line.ValCredito, cellText()),
+		text.NewCol(3, line.Conta+" - "+line.Descricao, cellDescription()),
+		text.NewCol(1, line.SaldoAnterior, cellText()),
+		text.NewCol(2, line.ValDebito, cellText()),
+		text.NewCol(2, line.ValCredito, cellText()),
 		text.NewCol(2, line.SaldoPeriodo, cellText()),
 		text.NewCol(2, line.SaldoAtual, cellText()),
 	}
@@ -56,11 +52,11 @@ func addCsvLineRow(m core.Maroto, line types.CsvLine) {
 
 func addCsvLineTotal(m core.Maroto, line types.CsvLine) {
 	cols := []core.Col{
-		text.NewCol(3, "", cellText()),
+		text.NewCol(2, "", cellText()),
 		text.NewCol(1, line.Descricao, cellText()),
-		text.NewCol(2, line.SaldoAnterior, cellText()),
-		text.NewCol(1, line.ValDebito, cellText()),
-		text.NewCol(1, line.ValCredito, cellText()),
+		text.NewCol(1, line.SaldoAnterior, cellText()),
+		text.NewCol(2, line.ValDebito, cellText()),
+		text.NewCol(2, line.ValCredito, cellText()),
 		text.NewCol(2, line.SaldoPeriodo, cellText()),
 		text.NewCol(2, line.SaldoAtual, cellText()),
 	}
@@ -75,7 +71,7 @@ func addCsvLineTotal(m core.Maroto, line types.CsvLine) {
 
 func cellDescription() props.Text {
 	return props.Text{
-		Size:   6,
+		Size:   5,
 		Top:    1,
 		Bottom: 1,
 		Align:  align.Left,
@@ -85,7 +81,7 @@ func cellDescription() props.Text {
 
 func cellText() props.Text {
 	return props.Text{
-		Size:  8,
+		Size:  6,
 		Align: align.Center,
 		Style: fontstyle.Normal,
 	}

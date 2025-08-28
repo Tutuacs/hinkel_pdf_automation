@@ -51,28 +51,28 @@ func PageHeader(file_name string) []core.Row {
 			}),
 		),
 		row.New(7).Add(
-			text.NewCol(4, "Descrição da conta", props.Text{
+			text.NewCol(3, "Descrição da conta", props.Text{
 				Top:   1.5,
 				Size:  8,
 				Align: align.Center,
 				Style: fontstyle.Bold,
 				Color: White(),
 			}),
-			text.NewCol(2, "Saldo Ant.", props.Text{
+			text.NewCol(1, "Saldo Ant.", props.Text{
 				Top:   1.5,
 				Size:  8,
 				Align: align.Center,
 				Style: fontstyle.Bold,
 				Color: White(),
 			}),
-			text.NewCol(1, "Débito", props.Text{
+			text.NewCol(2, "Débito", props.Text{
 				Top:   1.5,
 				Size:  8,
 				Align: align.Center,
 				Style: fontstyle.Bold,
 				Color: White(),
 			}),
-			text.NewCol(1, "Crédito", props.Text{
+			text.NewCol(2, "Crédito", props.Text{
 				Top:   1.5,
 				Size:  8,
 				Align: align.Center,

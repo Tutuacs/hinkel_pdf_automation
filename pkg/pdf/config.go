@@ -9,9 +9,9 @@ import (
 func BuildConfig() *entity.Config {
 	return config.NewBuilder().
 		WithPageNumber().
-		WithLeftMargin(10).
-		// WithTopMargin(1).
-		WithRightMargin(10).
-		WithBottomMargin(10).
+		WithLeftMargin(2).
+		WithTopMargin(1).
+		WithRightMargin(2).
+		WithBottomMargin(2).
 		Build()
 }
