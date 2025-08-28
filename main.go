@@ -57,10 +57,10 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
-	// if err != nil {
-	// 	log.Fatal(err)
-	// }
+	err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	err = doc.Save(fmt.Sprintf("%s/%s.pdf", finalPath, filename))
 	if err != nil {
