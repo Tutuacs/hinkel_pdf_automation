@@ -12,6 +12,6 @@ func BuildConfig() *entity.Config {
 		WithLeftMargin(2).
 		WithTopMargin(1).
 		WithRightMargin(2).
-		WithBottomMargin(2).
+		WithBottomMargin(10).
 		Build()
 }

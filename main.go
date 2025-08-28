@@ -16,7 +16,7 @@ func main() {
 
 	files, err := os.ReadDir(".")
 	if err != nil {
-		fmt.Println("Error reading directory:", err)
+		// fmt.Println("Error reading directory:", err)
 		panic(err)
 	}
 
@@ -29,13 +29,13 @@ func main() {
 	}
 
 	if pdfPath == "" {
-		fmt.Println("No PDF file found.")
+		// fmt.Println("No PDF file found.")
 		return
 	}
 
 	lines, err := pkg.Read(pdfPath)
 	if err != nil {
-		fmt.Println("Error reading PDF:", err)
+		// fmt.Println("Error reading PDF:", err)
 		return
 	}
 
@@ -43,7 +43,7 @@ func main() {
 
 	doc, err := pdf.GenerateInvoice(lines, filename)
 	if err != nil {
-		fmt.Println("Error generating PDF:", err)
+		// fmt.Println("Error generating PDF:", err)
 		log.Fatal(err)
 	}
 
@@ -53,18 +53,18 @@ func main() {
 
 	err = os.MkdirAll(finalPath, os.ModePerm)
 	if err != nil {
-		fmt.Println("Error creating directories:", err)
+		// fmt.Println("Error creating directories:", err)
 		log.Fatal(err)
 	}
 
-	err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
-	if err != nil {
-		log.Fatal(err)
-	}
+	// err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
 
 	err = doc.Save(fmt.Sprintf("%s/%s.pdf", finalPath, filename))
 	if err != nil {
-		fmt.Println("Error saving PDF:", err)
+		// fmt.Println("Error saving PDF:", err)
 		log.Fatal(err)
 	}
 

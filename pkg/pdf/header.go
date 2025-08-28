@@ -17,10 +17,10 @@ func PageHeader(file_name string) []core.Row {
 	return []core.Row{
 		row.New(20).Add(
 			image.NewFromFileCol(3, "./hinkel_logo.jpg", props.Rect{
-				Center:  true,
-				Percent: 80,
+				// Center:  true,
+				Percent: 100,
 			}),
-			col.New(6),
+			col.New(3),
 			col.New(3).Add(
 				text.New("Teste", props.Text{
 					Size:  8,

@@ -1,7 +1,6 @@
 package pkg
 
 import (
-	"fmt"
 	"log"
 	"strings"
 
@@ -12,7 +11,7 @@ import (
 func Read(path string) (list []types.CsvLine, err error) {
 	content, err := readPdf(path)
 	if err != nil {
-		fmt.Println("Error reading PDF:", err)
+		// fmt.Println("Error reading PDF:", err)
 		log.Fatal(err)
 	}
 
@@ -69,13 +68,13 @@ func processLines(lines []string) (csvLines []types.CsvLine) {
 func readLine(lines []string, start int) ([]types.CsvLine, int) {
 	var csvLines []types.CsvLine
 
-	fmt.Println("_________ INICIO ______")
+	// fmt.Println("_________ INICIO ______")
 
-	for i := 0; i <= 11; i++ {
-		fmt.Println(lines[start+i])
-	}
+	// for i := 0; i <= 11; i++ {
+	// 	fmt.Println(lines[start+i])
+	// }
 
-	fmt.Println("_________ FIM _________")
+	// fmt.Println("_________ FIM _________")
 
 	parts := strings.SplitN(lines[start], " - ", 2)
 
@@ -89,9 +88,9 @@ func readLine(lines []string, start int) ([]types.CsvLine, int) {
 	}
 
 	// Extrair os valores conforme a ordem apresentada
-	valDebito := strings.TrimSpace(lines[start+1] + "" + lines[start+5])     // 0,00
-	valCredito := strings.TrimSpace(lines[start+2] + "" + lines[start+6])    // 2.163.642,04
-	saldoAnterior := strings.TrimSpace(lines[start+3] + "" + lines[start+7]) // 6.545.947,98
+	valDebito := strings.TrimSpace(lines[start+1] + "" + lines[start+6])     // 0,00
+	valCredito := strings.TrimSpace(lines[start+2] + "" + lines[start+7])    // 2.163.642,04
+	saldoAnterior := strings.TrimSpace(lines[start+3] + "" + lines[start+5]) // 6.545.947,98
 	saldoAtual := strings.TrimSpace(lines[start+4] + "" + lines[start+8])    // 8.709.590,02
 	saldoPeriodo := strings.TrimSpace(lines[start+9] + "" + lines[start+10]) // 2.163.642,04 (posição 9 da sequência mostrada)
 
@@ -104,7 +103,7 @@ func readLine(lines []string, start int) ([]types.CsvLine, int) {
 		SaldoPeriodo:  saldoPeriodo,
 		SaldoAtual:    saldoAtual,
 	}
-	fmt.Printf("%+v\n", new)
+	// fmt.Printf("%+v\n", new)
 	csvLines = append(csvLines, new)
 	start += 10
 	return csvLines, start
@@ -113,7 +112,7 @@ func readLine(lines []string, start int) ([]types.CsvLine, int) {
 func readPdf(path string) (string, error) {
 	f, r, err := pdf.Open(path)
 	if err != nil {
-		fmt.Println("Error opening PDF:", err)
+		// fmt.Println("Error opening PDF:", err)
 		return "", err
 	}
 	defer f.Close()
@@ -129,7 +128,7 @@ func readPdf(path string) (string, error) {
 
 		text, err := p.GetPlainText(nil)
 		if err != nil {
-			fmt.Println("Error getting plain text from PDF:", err)
+			// fmt.Println("Error getting plain text from PDF:", err)
 			return "", err
 		}
 		content.WriteString(text + "\n")
