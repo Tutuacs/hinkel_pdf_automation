@@ -13,12 +13,12 @@ import (
 )
 
 // GenerateInvoice creates the PDF based on provided CSV lines.
-func GenerateInvoice(data []types.CsvLine, file_name string) (core.Document, error) {
+func GenerateInvoice(header types.CsvHeader, data []types.CsvLine, file_name string) (core.Document, error) {
 	cfg := BuildConfig()
 	mrt := maroto.New(cfg)
 	m := maroto.NewMetricsDecorator(mrt)
 
-	if err := m.RegisterHeader(PageHeader(file_name)...); err != nil {
+	if err := m.RegisterHeader(PageHeader(header, file_name)...); err != nil {
 		return nil, err
 	}
 

@@ -1,6 +1,7 @@
 package pdf
 
 import (
+	"github.com/Tutuacs/hinkel_line_automation/types"
 	"github.com/johnfercher/maroto/v2/pkg/components/col"
 	"github.com/johnfercher/maroto/v2/pkg/components/image"
 	"github.com/johnfercher/maroto/v2/pkg/components/row"
@@ -13,43 +14,57 @@ import (
 
 // PageHeader retorna um slice de rows, que inclui o cabeçalho principal
 // e o cabeçalho da tabela, permitindo um registro único como header do PDF.
-func PageHeader(file_name string) []core.Row {
+func PageHeader(header types.CsvHeader, file_name string) []core.Row {
 	return []core.Row{
 		row.New(20).Add(
 			image.NewFromFileCol(3, "./hinkel_logo.jpg", props.Rect{
 				// Center:  true,
 				Percent: 100,
 			}),
-			col.New(3),
-			col.New(3).Add(
-				text.New("Teste", props.Text{
+			// Coluna da esquerda: Empresa, Revenda, Relatório
+			col.New(8).Add(
+				text.New(header.Empresa, props.Text{
 					Size:  8,
-					Align: align.Right,
-					Color: White(),
+					Style: fontstyle.Bold,
+					Align: align.Left,
+					Color: DarkGray(),
 				}),
-				text.New("Tel: Teste", props.Text{
+				text.New(header.Revenda, props.Text{
+					Top:   4,
+					Size:  8,
+					Align: align.Left,
+					Color: DarkGray(),
+				}),
+				text.New(header.Relatorio, props.Text{
+					Top:   8,
+					Size:  8,
+					Align: align.Left,
+					Color: DarkGray(),
+				}),
+				text.New(header.De_Ate, props.Text{
+					Top:   8,
+					Size:  12,
+					Style: fontstyle.Bold,
+					Align: align.Right,
+					Color: DarkGray(),
+				}),
+				text.New(header.NivelSelecionado, props.Text{
 					Top:   12,
-					Style: fontstyle.BoldItalic,
 					Size:  8,
-					Align: align.Right,
-					Color: White(),
+					Style: fontstyle.Normal,
+					Align: align.Left,
+					Color: DarkGray(),
 				}),
-				text.New("www.Teste.com", props.Text{
-					Top:   15,
-					Style: fontstyle.BoldItalic,
+				text.New(header.DataGeracao, props.Text{
+					Style: fontstyle.Italic,
+					Top:   16,
 					Size:  8,
-					Align: align.Right,
-					Color: White(),
+					Align: align.Left,
+					Color: DarkGray(),
 				}),
 			),
 		),
-		row.New(10).Add(
-			text.NewCol(12, "Balancete por Divisão  -  "+file_name, props.Text{
-				Top:   3,
-				Style: fontstyle.Bold,
-				Align: align.Left,
-			}),
-		),
+		row.New(1).Add(),
 		row.New(7).Add(
 			text.NewCol(3, "Descrição da conta", props.Text{
 				Top:   1.5,
@@ -94,6 +109,6 @@ func PageHeader(file_name string) []core.Row {
 				Color: White(),
 			}),
 		).WithStyle(&props.Cell{BackgroundColor: DarkGray()}),
-		row.New(5),
+		row.New(2),
 	}
 }

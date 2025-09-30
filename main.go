@@ -33,7 +33,7 @@ func main() {
 		return
 	}
 
-	lines, err := pkg.Read(pdfPath)
+	header, lines, err := pkg.Read(pdfPath)
 	if err != nil {
 		// fmt.Println("Error reading PDF:", err)
 		return
@@ -41,7 +41,7 @@ func main() {
 
 	filename := strings.Split(pdfPath, ".")[0]
 
-	doc, err := pdf.GenerateInvoice(lines, filename)
+	doc, err := pdf.GenerateInvoice(header, lines, filename)
 	if err != nil {
 		// fmt.Println("Error generating PDF:", err)
 		log.Fatal(err)
@@ -57,14 +57,13 @@ func main() {
 		log.Fatal(err)
 	}
 
-	err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
-	if err != nil {
-		log.Fatal(err)
-	}
+	// err = os.Rename(pdfPath, path.Join(finalPath, "pdf-base.pdf"))
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
 
 	err = doc.Save(fmt.Sprintf("%s/%s.pdf", finalPath, filename))
 	if err != nil {
-		// fmt.Println("Error saving PDF:", err)
 		log.Fatal(err)
 	}
 

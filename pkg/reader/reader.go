@@ -8,7 +8,7 @@ import (
 	"github.com/ledongthuc/pdf"
 )
 
-func Read(path string) (list []types.CsvLine, err error) {
+func Read(path string) (header types.CsvHeader, list []types.CsvLine, err error) {
 	content, err := readPdf(path)
 	if err != nil {
 		// fmt.Println("Error reading PDF:", err)
@@ -16,23 +16,41 @@ func Read(path string) (list []types.CsvLine, err error) {
 	}
 
 	lines := strings.Split(content, "\n")
-	list = processLines(lines)
+	list = processLines(&header, lines)
 	return
 }
 
-func processLines(lines []string) (csvLines []types.CsvLine) {
+func processLines(header *types.CsvHeader, lines []string) (csvLines []types.CsvLine) {
 	skipUntilNextPeriod := true
 
-	i := 0
+	i := 1
 	for i < len(lines)-1 {
 		if i >= len(lines) {
 			break
 		}
 		line := lines[i]
 
+		if header.NivelSelecionado == "" {
+			if strings.Contains(line, "Empresa:") {
+				header.Empresa = line
+			} else if strings.Contains(line, "Revenda:") {
+				header.Revenda = line
+			} else if strings.Contains(line, "Relatório:") {
+				header.Relatorio = line
+			} else if strings.Contains(line, "a ") && strings.Contains(line, "/") {
+				header.De_Ate = line
+			} else if strings.Contains(line, "Nivel Selecionado") {
+				header.NivelSelecionado = line
+			} else if strings.Contains(line, "Data:") {
+				header.DataGeracao = line
+			}
+			i++
+			continue
+		}
+
 		if strings.Contains(line, "Linx Sistemas S/A") {
 			skipUntilNextPeriod = true
-			i++ // manually advance
+			i++
 			continue
 		}
 
@@ -40,7 +58,7 @@ func processLines(lines []string) (csvLines []types.CsvLine) {
 			if strings.Contains(line, "Saldo Período") {
 				skipUntilNextPeriod = false
 			}
-			i++ // manually advance
+			i++
 			continue
 		}
 
