@@ -5,12 +5,44 @@ import (
 	"log"
 	"os"
 	"path"
+	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
 	"github.com/Tutuacs/hinkel_line_automation/pkg/pdf"
 	pkg "github.com/Tutuacs/hinkel_line_automation/pkg/reader"
 )
+
+// extractMonthYear extrai mês e ano do nome do arquivo usando o padrão ' 00-0000 '
+func extractMonthYear(filename string) (int, int, error) {
+	// Padrão: espaço + dois dígitos + hífen + quatro dígitos + espaço
+	// Exemplo: " 03-2024 "
+	pattern := ` (\d{2})-(\d{4}) `
+	re := regexp.MustCompile(pattern)
+
+	matches := re.FindStringSubmatch(filename)
+	if len(matches) != 3 {
+		return 0, 0, fmt.Errorf("padrão de data não encontrado no filename: %s", filename)
+	}
+
+	month, err := strconv.Atoi(matches[1])
+	if err != nil {
+		return 0, 0, fmt.Errorf("erro ao converter mês: %w", err)
+	}
+
+	year, err := strconv.Atoi(matches[2])
+	if err != nil {
+		return 0, 0, fmt.Errorf("erro ao converter ano: %w", err)
+	}
+
+	// Validar mês (1-12)
+	if month < 1 || month > 12 {
+		return 0, 0, fmt.Errorf("mês inválido: %d", month)
+	}
+
+	return month, year, nil
+}
 
 func main() {
 
@@ -47,7 +79,14 @@ func main() {
 		log.Fatal(err)
 	}
 
-	year, month := time.Now().Year(), time.Now().Month()
+	// Tentar extrair mês e ano do nome do arquivo
+	month, year, err := extractMonthYear(filename)
+	if err != nil {
+		// Se não conseguir extrair, usar data atual como fallback
+		fmt.Printf("Aviso: %v. Usando data atual.\n", err)
+		currentTime := time.Now()
+		year, month = currentTime.Year(), int(currentTime.Month())
+	}
 
 	finalPath := fmt.Sprintf("./%d/%02d/%s", year, month, filename)
 
