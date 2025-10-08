@@ -31,21 +31,56 @@ func processLines(header *types.CsvHeader, lines []string) (csvLines []types.Csv
 		line := lines[i]
 
 		if header.NivelSelecionado == "" {
-			if strings.Contains(line, "Empresa:") {
+			// Se encontrar "Saldo Período" sem ter preenchido o header, definir padrões
+			if strings.Contains(line, "Saldo Período") {
+				// Definir valores padrão para campos não preenchidos
+				if header.Empresa == "" {
+					header.Empresa = "Empresa não informada"
+				}
+				if header.Revenda == "" {
+					header.Revenda = "Revenda não informada"
+				}
+				if header.Relatorio == "" {
+					header.Relatorio = "Relatório não informado"
+				}
+				if header.De_Ate == "" {
+					header.De_Ate = "Período não informado"
+				}
+				if header.NivelSelecionado == "" {
+					header.NivelSelecionado = "Nível não informado"
+				}
+				if header.DataGeracao == "" {
+					header.DataGeracao = "Data não informada"
+				}
+				// Não incrementar i++ e não continuar, sair desta condição
+			} else if strings.Contains(line, "Empresa:") {
 				header.Empresa = line
+				i++
+				continue
 			} else if strings.Contains(line, "Revenda:") {
 				header.Revenda = line
+				i++
+				continue
 			} else if strings.Contains(line, "Relatório:") {
 				header.Relatorio = line
+				i++
+				continue
 			} else if strings.Contains(line, "a ") && strings.Contains(line, "/") {
 				header.De_Ate = line
+				i++
+				continue
 			} else if strings.Contains(line, "Nivel Selecionado") {
 				header.NivelSelecionado = line
+				i++
+				continue
 			} else if strings.Contains(line, "Data:") {
 				header.DataGeracao = line
+				i++
+				continue
+			} else {
+				i++
+				continue
 			}
-			i++
-			continue
 		}
 
 		if strings.Contains(line, "Linx Sistemas S/A") {
