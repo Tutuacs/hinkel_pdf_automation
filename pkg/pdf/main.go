@@ -35,11 +35,11 @@ func GenerateInvoice(header types.CsvHeader, data []types.CsvLine, file_name str
 func addCsvLineRow(m core.Maroto, line types.CsvLine) {
 	cols := []core.Col{
 		text.NewCol(3, line.Conta+" - "+line.Descricao, cellDescription()),
-		text.NewCol(1, line.SaldoAnterior, cellText()),
-		text.NewCol(2, line.ValDebito, cellText()),
-		text.NewCol(2, line.ValCredito, cellText()),
-		text.NewCol(2, line.SaldoPeriodo, cellText()),
-		text.NewCol(2, line.SaldoAtual, cellText()),
+		text.NewCol(1, line.SaldoAnterior, cellTextForValue(line.SaldoAnterior)),
+		text.NewCol(2, line.ValDebito, cellTextForValue(line.ValDebito)),
+		text.NewCol(2, line.ValCredito, cellTextForValue(line.ValCredito)),
+		text.NewCol(2, line.SaldoPeriodo, cellTextForValue(line.SaldoPeriodo)),
+		text.NewCol(2, line.SaldoAtual, cellTextForValue(line.SaldoAtual)),
 	}
 
 	var rowStyle *props.Cell
@@ -54,11 +54,11 @@ func addCsvLineTotal(m core.Maroto, line types.CsvLine) {
 	cols := []core.Col{
 		text.NewCol(2, "", cellText()),
 		text.NewCol(1, line.Descricao, cellText()),
-		text.NewCol(1, line.SaldoAnterior, cellText()),
-		text.NewCol(2, line.ValDebito, cellText()),
-		text.NewCol(2, line.ValCredito, cellText()),
-		text.NewCol(2, line.SaldoPeriodo, cellText()),
-		text.NewCol(2, line.SaldoAtual, cellText()),
+		text.NewCol(1, line.SaldoAnterior, cellTextForValue(line.SaldoAnterior)),
+		text.NewCol(2, line.ValDebito, cellTextForValue(line.ValDebito)),
+		text.NewCol(2, line.ValCredito, cellTextForValue(line.ValCredito)),
+		text.NewCol(2, line.SaldoPeriodo, cellTextForValue(line.SaldoPeriodo)),
+		text.NewCol(2, line.SaldoAtual, cellTextForValue(line.SaldoAtual)),
 	}
 
 	var rowStyle *props.Cell
@@ -85,4 +85,20 @@ func cellText() props.Text {
 		Align: align.Center,
 		Style: fontstyle.Normal,
 	}
+}
+
+func cellTextBold() props.Text {
+	return props.Text{
+		Size:  6,
+		Align: align.Center,
+		Style: fontstyle.Bold,
+	}
+}
+
+// cellTextForValue retorna cellText normal ou bold dependendo se contém 'D'
+func cellTextForValue(value string) props.Text {
+	if strings.Contains(value, "D") {
+		return cellTextBold()
+	}
+	return cellText()
 }
